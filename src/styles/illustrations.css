@@ -1,0 +1,160 @@
+.ill {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.f-g4 { fill: var(--g4); }
+.f-g5 { fill: var(--g5); }
+.f-teal { fill: var(--teal); }
+.f-forest { fill: var(--forest); }
+.f-mint1 { fill: var(--mint-100); }
+.f-mint2 { fill: var(--mint-200); }
+.f-white { fill: #fff; }
+.s-forest { stroke: var(--forest); }
+.s-teal { stroke: var(--teal); }
+.s-g4 { stroke: var(--g4); }
+.s-g5 { stroke: var(--g5); }
+.s-white { stroke: #fff; }
+[class*='s-']:not([class*='f-']) { fill: none; }
+
+/* Every illustration part waits for its slide to become active. */
+.ill * {
+  transform-box: fill-box;
+}
+
+/* ---------- bank ---------- */
+.ill-bank .b-shadow { transform-origin: center; transform: scaleX(0.4); opacity: 0; transition: all 0.3s ease; }
+.ill-bank .b-base { transform-origin: center bottom; transform: scaleX(0.6); opacity: 0; transition: all 0.3s ease; }
+.ill-bank .b-col { transform-origin: center bottom; transform: scaleY(0); transition: transform 0.3s ease; }
+.ill-bank .b-door { transform-origin: center bottom; transform: scaleY(0); transition: transform 0.3s ease; }
+.ill-bank .b-roof { transform: translateY(-30px); opacity: 0; transition: all 0.3s ease; }
+.ill-bank .b-flag { transform-origin: center bottom; transform: scaleY(0); transition: transform 0.3s ease; }
+.ill-bank .b-bulb { opacity: 0; transform: translateY(10px) scale(0.8); transition: all 0.3s ease; transform-origin: center; }
+.b-bulb-txt { font: 700 22px var(--serif); fill: var(--forest); }
+
+.is-active .ill-bank .b-shadow { transform: none; opacity: 0.9; transition: all 0.9s var(--ease-out) 0.25s; }
+.is-active .ill-bank .b-base { transform: none; opacity: 1; transition: all 0.8s var(--ease-out) 0.3s; }
+.is-active .ill-bank .b-col { transform: none; transition: transform 0.9s var(--ease-spring) calc(0.5s + var(--i) * 0.08s); }
+.is-active .ill-bank .b-door { transform: none; transition: transform 0.8s var(--ease-out) 0.7s; }
+.is-active .ill-bank .b-roof { transform: none; opacity: 1; transition: all 0.9s var(--ease-spring) 0.95s; }
+.is-active .ill-bank .b-flag { transform: none; transition: transform 0.6s var(--ease-out) 1.45s; }
+.is-active .ill-bank .b-flag-cloth { animation: wave 2.6s ease-in-out 2s infinite; transform-origin: left center; }
+.is-active .ill-bank .b-bulb {
+  opacity: 1;
+  transform: none;
+  transition: all 0.8s var(--ease-spring) 1.6s;
+  animation: float 5s ease-in-out 2.6s infinite;
+}
+.is-active .ill-bank .b-spark { animation: blink 2.4s ease-in-out 2.4s infinite; }
+
+@keyframes wave {
+  0%, 100% { transform: skewY(0) scaleX(1); }
+  50% { transform: skewY(-6deg) scaleX(0.92); }
+}
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* ---------- shield ---------- */
+.ill-shield { max-height: 240px; }
+.ill-shield .sh-lock { transform-origin: center; transform: scale(0.6); opacity: 0; transition: all 0.3s ease; }
+.ill-shield .sh-badge { transform-origin: center; transform: scale(0); transition: transform 0.3s ease; }
+.ill-shield .sh-check { stroke-dasharray: 40; stroke-dashoffset: 40; }
+.is-active .ill-shield .sh-lock { transform: none; opacity: 1; transition: all 0.8s var(--ease-spring) 0.7s; }
+.is-active .ill-shield .sh-badge { transform: none; transition: transform 0.7s var(--ease-spring) 1.2s; }
+.is-active .ill-shield .sh-check { stroke-dashoffset: 0; transition: stroke-dashoffset 0.6s ease 1.6s; }
+
+/* ---------- piggy ---------- */
+.pg-coin-txt { font: 700 20px var(--serif); fill: var(--forest); }
+.ill-piggy .pg-coin { transform: translateY(-40px); opacity: 0; }
+.is-active .ill-piggy .pg-coin { animation: coin-drop 3.2s var(--ease-io) 1.2s infinite; }
+.is-active .ill-piggy .pg-body { animation: piggy-bounce 3.2s ease 1.2s infinite; transform-origin: center bottom; }
+@keyframes coin-drop {
+  0% { transform: translateY(-40px); opacity: 0; }
+  15% { opacity: 1; }
+  45% { transform: translateY(36px); opacity: 1; }
+  55%, 100% { transform: translateY(40px); opacity: 0; }
+}
+@keyframes piggy-bounce {
+  0%, 44%, 60%, 100% { transform: none; }
+  50% { transform: scale(1.03, 0.97); }
+}
+
+/* ---------- people ---------- */
+.ill-people .pp-a { transform: translateX(-16px); opacity: 0; transition: all 0.3s ease; }
+.ill-people .pp-b { transform: translateX(16px); opacity: 0; transition: all 0.3s ease; }
+.ill-people .pp-link { stroke-dashoffset: 60; opacity: 0; }
+.ill-people .pp-heart { transform-origin: center; transform: scale(0); }
+.is-active .ill-people .pp-a,
+.is-active .ill-people .pp-b { transform: none; opacity: 1; transition: all 0.9s var(--ease-out) 0.5s; }
+.is-active .ill-people .pp-link { opacity: 1; animation: dash 1.6s linear 1.1s infinite; }
+.is-active .ill-people .pp-heart { animation: heart 2.4s var(--ease-spring) 1.3s infinite; }
+@keyframes dash { to { stroke-dashoffset: -22; } }
+@keyframes heart {
+  0% { transform: scale(0); }
+  20%, 80% { transform: scale(1); }
+  100% { transform: scale(0); }
+}
+
+/* ---------- phone ---------- */
+.ph-txt { font: 600 13px var(--sans); fill: var(--forest); }
+.ill-phone .ph-n { opacity: 0; transform: translateY(10px) scale(0.9); transform-origin: center; transition: all 0.3s ease; }
+.is-active .ill-phone .ph-n { opacity: 1; transform: none; }
+.is-active .ill-phone .ph-n1 { transition: all 0.7s var(--ease-spring) 0.8s; animation: float 4.5s ease-in-out 2s infinite; }
+.is-active .ill-phone .ph-n2 { transition: all 0.7s var(--ease-spring) 1.1s; animation: float 5s ease-in-out 2.4s infinite; }
+.is-active .ill-phone .ph-n3 { transition: all 0.7s var(--ease-spring) 1.4s; animation: float 4.2s ease-in-out 2.8s infinite; }
+.ill-phone .ph-fp { stroke-dasharray: 60; stroke-dashoffset: 60; }
+.is-active .ill-phone .ph-fp { stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s ease 0.7s; }
+
+/* ---------- eco ---------- */
+.ill-eco .eco-sun { transform-origin: center; }
+.is-active .ill-eco .eco-sun { animation: spin 18s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.ill-eco .eco-house { transform: translateY(14px); opacity: 0; transition: all 0.3s ease; }
+.is-active .ill-eco .eco-house { transform: none; opacity: 1; transition: all 0.9s var(--ease-out) 0.4s; }
+.ill-eco .eco-panel { transform-origin: center bottom; transform: scaleY(0); }
+.is-active .ill-eco .eco-panel { transform: none; transition: transform 0.7s var(--ease-spring) 1.1s; }
+.ill-eco .eco-leaf { transform-origin: 30% 100%; transform: scale(0) rotate(-30deg); }
+.is-active .ill-eco .eco-leaf { transform: none; transition: transform 1s var(--ease-spring) 1.3s; animation: sway 4s ease-in-out 2.4s infinite; }
+@keyframes sway {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: 6deg; }
+}
+
+/* ---------- scales ---------- */
+.sc-txt { font: 700 18px var(--serif); fill: #fff; }
+.ill-scales .sc-beam { transform-origin: 50% 50%; transform-box: view-box; }
+.ill-scales .sc-pan { transform-box: view-box; }
+.is-active .ill-scales .sc-beam { animation: tip 5s var(--ease-io) 0.8s infinite; transform-origin: 130px 38px; }
+.is-active .ill-scales .sc-pan-l { animation: counter-l 5s var(--ease-io) 0.8s infinite; transform-origin: 40px 40px; }
+.is-active .ill-scales .sc-pan-r { animation: counter-r 5s var(--ease-io) 0.8s infinite; transform-origin: 220px 40px; }
+@keyframes tip {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-7deg); }
+  60% { transform: rotate(5deg); }
+}
+@keyframes counter-l {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(7deg); }
+  60% { transform: rotate(-5deg); }
+}
+@keyframes counter-r {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(7deg); }
+  60% { transform: rotate(-5deg); }
+}
+
+/* ---------- wall ---------- */
+.ill-wall .wall-brick { opacity: 0; transform: translateY(-14px); transition: all 0.2s ease; }
+.ill-wall .wall-brick:nth-child(3n) { fill: var(--g5); }
+.is-active .ill-wall .wall-brick {
+  opacity: 1;
+  transform: none;
+  transition: all 0.5s var(--ease-spring) calc(0.6s + var(--i) * 0.045s);
+}
